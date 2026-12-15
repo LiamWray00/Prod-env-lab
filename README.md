@@ -21,12 +21,15 @@ Wrong gateway, bad DNS record, firewall rule that silently drops a protocol, ful
 In progress. See [CHANGELOG.md](CHANGELOG.md) for dated changes.
 
 - [x] Two network segments (vmbr1 servers, vmbr2 clients) on Proxmox
-- [x] Router VM with interfaces on both segments, IP forwarding enabled ([network/](network/))
+- [x] Router VM (lab-1) with interfaces on both segments, IP forwarding enabled ([network/](network/))
+- [x] Client (lab-2) and DNS server (lab-3) on their segments with static IPs ([network/netplan/](network/netplan/))
+- [x] Internal DNS zone `lab.internal` on BIND ([network/dns/](network/dns/))
 - [ ] Firewall rules (nftables)
-- [ ] Internal DNS zone
-- [ ] DHCP and NAT
+- [ ] NAT
+- [ ] DHCP
 - [ ] Web service via Ansible
 - [ ] Monitoring, logging, backups
 - [ ] Reliability target and failure drills
 
 ## What I would change
+written after built
