@@ -1,1 +1,1 @@
-
+zone "lab.internal" { type master; file "/etc/bind/db.lab.internal"; };
