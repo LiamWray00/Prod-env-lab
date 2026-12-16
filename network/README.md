@@ -1,12 +1,13 @@
 ## Network layout
-- Home network: 192.168.8.0/24 (vmbr0, Proxmox at 192.168.8.100)
+- Home network: 192.168.9.0/24 (vmbr0)
 - vmbr1 (servers): 10.10.10.0/24
   - lab-1 ens19: 10.10.10.1 (gateway)
   - lab-3: 10.10.10.10 (DNS, BIND)
 - vmbr2 (clients): 10.10.20.0/24
   - lab-1 ens20: 10.10.20.1 (gateway)
   - lab-2: 10.10.20.10 (client)
-- lab-1 ens18 = uplink on vmbr0, confirmed by MAC
+- lab-1 ens18 = uplink on vmbr0 (DHCP, 192.168.9.x), confirmed by MAC
 - IP forwarding on lab-1 via 99-forwarding.conf (/etc/sysctl.d/)
 - Static IPs via /etc/netplan/60-lab.yaml on each host (copies in netplan/)
-- Firewall/NAT: not yet configured (lab-2 and lab-3 have no internet until NAT is added)
+- Firewall: nftables on lab-1, forward default-drop (see firewall/)
+- NAT: masquerade out ens18, so both segments have internet (see nat/)
