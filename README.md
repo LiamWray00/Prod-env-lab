@@ -24,8 +24,8 @@ In progress. See [CHANGELOG.md](CHANGELOG.md) for dated changes.
 - [x] Router VM (lab-1) with interfaces on both segments, IP forwarding enabled ([network/](network/))
 - [x] Client (lab-2) and DNS server (lab-3) on their segments with static IPs ([network/netplan/](network/netplan/))
 - [x] Internal DNS zone `lab.internal` on BIND ([network/dns/](network/dns/))
-- [ ] Firewall rules (nftables)
-- [ ] NAT
+- [x] Firewall rules (nftables) ([network/firewall/](network/firewall/))
+- [x] NAT ([network/nat/](network/nat/))
 - [ ] DHCP
 - [ ] Web service via Ansible
 - [ ] Monitoring, logging, backups
