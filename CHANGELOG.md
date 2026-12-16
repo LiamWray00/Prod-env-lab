@@ -26,4 +26,10 @@
 - Disabled cloud-init network config on lab-2 and lab-3
 - Fixed lab-2 still getting DHCP (192.168.9.x): moved net0 to vmbr2, applied static netplan
 - Verified from lab-2: ping 10.10.20.1, ping 10.10.10.1, ping 10.10.10.10, dig lab-3.lab.internal
-- Next: Step 8, nftables firewall + NAT on lab-1
+
+## 2026-12-16
+- nftables firewall on lab-1: forward default-drop; allow clients -> servers DNS (UDP/TCP 53), HTTP, ping
+- NAT (masquerade) out ens18; lab-2 and lab-3 now have internet
+- Verified from lab-2: dig (UDP + TCP), ping lab-3, SSH to lab-3 blocked, ping 1.1.1.1
+- Added firewall/ and nat/ READMEs; updated network layout and Status
+- Week 2 complete. Next: Week 3 Wireshark captures
